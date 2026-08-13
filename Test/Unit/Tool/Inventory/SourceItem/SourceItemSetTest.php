@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Magebit\McpInventoryTools\Test\Unit\Tool\Inventory\SourceItem;
 
 use Magebit\Mcp\Model\Tool\WriteMode;
+use Magebit\McpInventoryTools\Model\ServiceErrorMessage;
 use Magebit\McpInventoryTools\Tool\Inventory\SourceItem\SourceItemSet;
 use Magento\InventoryApi\Api\Data\SourceItemInterface;
 use Magento\InventoryApi\Api\Data\SourceItemInterfaceFactory;
@@ -160,7 +161,7 @@ class SourceItemSetTest extends TestCase
             fn (string $sku): bool => !in_array($sku, $compositeSkus, true)
         );
 
-        return new SourceItemSet($save, $factory, $allowed);
+        return new SourceItemSet($save, $factory, $allowed, new ServiceErrorMessage());
     }
 
     /**

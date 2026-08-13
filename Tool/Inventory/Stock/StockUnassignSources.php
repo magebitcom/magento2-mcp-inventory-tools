@@ -18,6 +18,7 @@ use Magebit\Mcp\Model\Tool\Schema\Builder\StringBuilder;
 use Magebit\Mcp\Model\Tool\Schema\Schema;
 use Magebit\Mcp\Model\Tool\ToolResult;
 use Magebit\Mcp\Model\Tool\WriteMode;
+use Magebit\McpInventoryTools\Model\ServiceErrorMessage;
 use Magebit\McpInventoryTools\Model\StockPayload;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\InventoryApi\Api\Data\StockSourceLinkInterface;
@@ -41,12 +42,14 @@ class StockUnassignSources implements ToolInterface, UnderlyingAclAwareInterface
      * @param StockSourceLinkInterfaceFactory $linkFactory
      * @param StockRepositoryInterface $stockRepository
      * @param StockPayload $stockPayload
+     * @param ServiceErrorMessage $serviceErrorMessage
      */
     public function __construct(
         private readonly StockSourceLinksDeleteInterface $stockSourceLinksDelete,
         private readonly StockSourceLinkInterfaceFactory $linkFactory,
         private readonly StockRepositoryInterface $stockRepository,
-        private readonly StockPayload $stockPayload
+        private readonly StockPayload $stockPayload,
+        private readonly ServiceErrorMessage $serviceErrorMessage
     ) {
     }
 
@@ -164,7 +167,10 @@ class StockUnassignSources implements ToolInterface, UnderlyingAclAwareInterface
         try {
             $this->stockSourceLinksDelete->execute($links);
         } catch (Exception $e) {
-            throw new LocalizedException(__('Failed to unassign sources: %1', $e->getMessage()), $e);
+            throw new LocalizedException(
+                __('Failed to unassign sources: %1', $this->serviceErrorMessage->from($e)),
+                $e
+            );
         }
 
         $payload = $this->stockPayload->toArray($this->stockRepository->get($stockId));

@@ -19,6 +19,7 @@ use Magebit\Mcp\Model\Tool\Schema\Schema;
 use Magebit\Mcp\Model\Tool\ToolResult;
 use Magebit\Mcp\Model\Tool\WriteMode;
 use Magento\Framework\Api\SearchCriteriaBuilder;
+use Magebit\McpInventoryTools\Model\ServiceErrorMessage;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\InventoryApi\Api\Data\SourceItemInterface;
 use Magento\InventoryApi\Api\SourceItemRepositoryInterface;
@@ -41,11 +42,13 @@ class SourceItemDelete implements ToolInterface, UnderlyingAclAwareInterface
      * @param SourceItemsDeleteInterface $sourceItemsDelete
      * @param SourceItemRepositoryInterface $sourceItemRepository
      * @param SearchCriteriaBuilder $searchCriteriaBuilder
+     * @param ServiceErrorMessage $serviceErrorMessage
      */
     public function __construct(
         private readonly SourceItemsDeleteInterface $sourceItemsDelete,
         private readonly SourceItemRepositoryInterface $sourceItemRepository,
-        private readonly SearchCriteriaBuilder $searchCriteriaBuilder
+        private readonly SearchCriteriaBuilder $searchCriteriaBuilder,
+        private readonly ServiceErrorMessage $serviceErrorMessage
     ) {
     }
 
@@ -197,7 +200,10 @@ class SourceItemDelete implements ToolInterface, UnderlyingAclAwareInterface
             try {
                 $this->sourceItemsDelete->execute($toDelete);
             } catch (Exception $e) {
-                throw new LocalizedException(__('Failed to delete source items: %1', $e->getMessage()), $e);
+                throw new LocalizedException(
+                    __('Failed to delete source items: %1', $this->serviceErrorMessage->from($e)),
+                    $e
+                );
             }
         }
 

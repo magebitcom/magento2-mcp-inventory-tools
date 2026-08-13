@@ -20,6 +20,7 @@ use Magebit\Mcp\Model\Tool\Schema\Builder\StringBuilder;
 use Magebit\Mcp\Model\Tool\Schema\Schema;
 use Magebit\Mcp\Model\Tool\ToolResult;
 use Magebit\Mcp\Model\Tool\WriteMode;
+use Magebit\McpInventoryTools\Model\ServiceErrorMessage;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\InventoryApi\Api\Data\SourceItemInterface;
 use Magento\InventoryApi\Api\Data\SourceItemInterfaceFactory;
@@ -44,11 +45,13 @@ class SourceItemSet implements ToolInterface, UnderlyingAclAwareInterface
      * @param SourceItemsSaveInterface $sourceItemsSave
      * @param SourceItemInterfaceFactory $sourceItemFactory
      * @param IsSourceItemManagementAllowedForSkuInterface $isSourceItemManagementAllowed
+     * @param ServiceErrorMessage $serviceErrorMessage
      */
     public function __construct(
         private readonly SourceItemsSaveInterface $sourceItemsSave,
         private readonly SourceItemInterfaceFactory $sourceItemFactory,
-        private readonly IsSourceItemManagementAllowedForSkuInterface $isSourceItemManagementAllowed
+        private readonly IsSourceItemManagementAllowedForSkuInterface $isSourceItemManagementAllowed,
+        private readonly ServiceErrorMessage $serviceErrorMessage
     ) {
     }
 
@@ -174,7 +177,10 @@ class SourceItemSet implements ToolInterface, UnderlyingAclAwareInterface
             try {
                 $this->sourceItemsSave->execute($sourceItems);
             } catch (Exception $e) {
-                throw new LocalizedException(__('Failed to save source items: %1', $e->getMessage()), $e);
+                throw new LocalizedException(
+                    __('Failed to save source items: %1', $this->serviceErrorMessage->from($e)),
+                    $e
+                );
             }
         }
 
