@@ -5,6 +5,11 @@ Inventory-domain MCP tools for [`Magebit_Mcp`](https://github.com/magebitcom/mag
 ## Requirements
 
 - `Magebit_Mcp`
+- `Magebit_McpCatalogTools` **1.2 or newer** — this module implements two of its
+  contracts: the `salable_qty` slice it adds to `catalog.product.get` /
+  `catalog.product.list`, and the MSI-backed single-source check that makes
+  `catalog.product.stock.set` warn on multi-source stores. Composer installs it
+  automatically.
 - Magento MSI (`Magento_InventoryApi`, `Magento_InventorySalesApi`, `Magento_InventoryCatalogApi`, `Magento_InventoryConfigurationApi`, `Magento_InventoryReservationsApi`) — shipped with Magento Open Source 2.3+.
 
 If a store has MSI removed, do not enable this module; legacy single-stock writes are covered by `catalog.product.stock.set` in `Magebit_McpCatalogTools`.

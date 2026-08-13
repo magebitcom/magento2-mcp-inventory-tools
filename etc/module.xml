@@ -4,8 +4,8 @@
     <module name="Magebit_McpInventoryTools">
         <sequence>
             <module name="Magebit_Mcp"/>
-            <!-- Optional: when present, this module supplies the MSI-backed
-                 single-source check and the salable_qty product resolver. -->
+            <!-- Required: this module supplies the MSI-backed single-source
+                 check and the salable_qty resolver that the catalog tools use. -->
             <module name="Magebit_McpCatalogTools"/>
             <module name="Magento_InventoryApi"/>
             <module name="Magento_InventorySalesApi"/>
