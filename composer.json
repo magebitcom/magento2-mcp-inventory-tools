@@ -1,0 +1,19 @@
+{
+    "name": "magebitcom/magento2-mcp-inventory-tools",
+    "description": "Inventory-domain MCP tools for Magebit_Mcp (multi-source inventory: sources, stocks, source items, salable quantity)",
+    "type": "magento2-module",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": "^103.0",
+        "magebitcom/magento2-mcp-module": "^1.1"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Magebit\\McpInventoryTools\\": ""
+        }
+    }
+}

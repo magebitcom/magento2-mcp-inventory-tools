@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Magebit_McpInventoryTools">
+        <sequence>
+            <module name="Magebit_Mcp"/>
+            <!-- Optional: when present, this module supplies the MSI-backed
+                 single-source check and the salable_qty product resolver. -->
+            <module name="Magebit_McpCatalogTools"/>
+            <module name="Magento_InventoryApi"/>
+            <module name="Magento_InventorySalesApi"/>
+            <module name="Magento_InventoryCatalogApi"/>
+            <module name="Magento_InventoryConfigurationApi"/>
+            <module name="Magento_InventoryReservationsApi"/>
+        </sequence>
+    </module>
+</config>
