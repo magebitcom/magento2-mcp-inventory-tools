@@ -179,9 +179,15 @@ class SalableQtyGet implements ToolInterface
         // rather than returning zero, and "not applicable" is the honest answer.
         try {
             $row['qty'] = $this->getProductSalableQty->execute($sku, $stockId);
-        } catch (Throwable $e) {
+        } catch (LocalizedException $e) {
             $row['qty'] = null;
             $row['message'] = $e->getMessage();
+        } catch (Throwable) {
+            // An unknown SKU surfaces as a TypeError from deep inside MSI.
+            // Report the cause rather than leaking the internal trace.
+            $row['qty'] = null;
+            $row['message'] = 'No salable quantity for this SKU — it may not exist, '
+                . 'or its product type does not carry stock of its own.';
         }
 
         try {
